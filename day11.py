@@ -5,14 +5,17 @@ def unique_items(items):
     for item in items:
         if item not in new_list:
             new_list.append(item)
-    print(new_list)
+    return new_list
 
-unique_items([3, 1, 3, 2, 1, 4])
+new_list_1 =  unique_items([3, 1, 3, 2, 1, 4])
+print(new_list_1)
 
 #Задание 7. Список покупок
 def process_shopping_list(items):
     list_copy = items.copy()
-    list_copy.remove("milk")
+    for item in list_copy:
+        if item == "milk":
+            list_copy.remove(item)
     list_copy.sort()
     return list_copy
 
