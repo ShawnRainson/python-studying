@@ -62,17 +62,21 @@ def analyze_subscriptions(subscriptions):
     alex_unique = subscriptions["Alex"] - subscriptions["Maria"]
     common_alex_maria = subscriptions["Alex"] & subscriptions["Maria"]
     all_categories = subscriptions["Alex"].union(subscriptions["Maria"], subscriptions["John"], subscriptions["Anna"])
-    popular_categories = subscriptions["Alex"]
+    popular_categories = set()
 
-    for i in subscriptions:
-        if popular_categories.issubset(subscriptions[i]):
-            popular_categories.union(subscriptions[i])
+    for i in all_categories:
+        counter = 0
+        for j in subscriptions.values():
+            if i in j:
+                counter += 1
+                if counter >= 2:
+                    popular_categories.add(i)
 
     result = {
         "all_categories": all_categories,
         "popular_categories": popular_categories,
         "alex_unique": alex_unique,
-        "common_maria_alex": common_alex_maria
+        "common_alex_maria": common_alex_maria
     }
 
     return result
